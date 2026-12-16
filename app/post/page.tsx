@@ -46,7 +46,10 @@ export default function PostPage() {
     const selected = files.slice(0, remainingSlots);
 
     selected.forEach((file) => {
-      if (!file.type.startsWith("image/")) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 500_000) {
+        alert("Choose a JPEG, PNG or WebP photo under 500 KB for this preview.");
+        return;
+      }
 
       const reader = new FileReader();
 
@@ -80,6 +83,11 @@ export default function PostPage() {
 
   function submitListing(event: FormEvent) {
     event.preventDefault();
+    if (saved) return;
+    if (title.trim().length > 120 || description.trim().length > 5000 || exchange.trim().length > 5000) {
+      alert("Keep the title under 120 characters and descriptions under 5,000 characters.");
+      return;
+    }
 
     if (!title.trim() || !description.trim()) {
       alert("Please add a title and description.");
@@ -103,7 +111,7 @@ export default function PostPage() {
       : location.trim();
 
     const listing = {
-      id: `user-${Date.now()}`,
+      id: `user-${crypto.randomUUID()}`,
       type,
       title: title.trim(),
       person: "You",
@@ -165,7 +173,7 @@ export default function PostPage() {
         </h1>
 
         <p>
-          Add a few photos so people can see exactly what the job,
+          Preview only: listings are saved on this device, not shared with other users. Add a few photos so people can see exactly what the job,
           item or pickup involves.
         </p>
 
@@ -230,7 +238,7 @@ export default function PostPage() {
             <div className="label">
               <strong>Photos</strong>
               <span style={{ color: "#6c746d", fontSize: "0.9rem" }}>
-                Add up to 5 photos
+                Add up to 5 photos (500 KB each in this preview)
               </span>
 
               <label
@@ -256,7 +264,7 @@ export default function PostPage() {
 
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   multiple
                   onChange={addPhotos}
                   disabled={photos.length >= 5}
@@ -405,8 +413,8 @@ export default function PostPage() {
               </select>
             </label>
 
-            <button type="submit" className="btn">
-              Publish listing
+            <button type="submit" className="btn" disabled={saved}>
+              Save preview listing
             </button>
 
             {saved && (
@@ -419,7 +427,7 @@ export default function PostPage() {
                   fontWeight: 800,
                 }}
               >
-                Listing published ✓ Taking you to Browse...
+                Listing saved on this device. Taking you to Browse...
               </div>
             )}
           </form>
