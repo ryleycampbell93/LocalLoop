@@ -49,6 +49,10 @@ export default function Header() {
             Browse
           </Link>
 
+          <Link href="/directory" style={navButton}>
+            Directory
+          </Link>
+
           <Link href="/barters" style={navButton}>
             My Deals
           </Link>
