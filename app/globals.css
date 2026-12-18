@@ -560,3 +560,24 @@ h1 { font-size:clamp(2.1rem,5vw,4rem); line-height:1.08; }
  .chat-compose input { min-width:0; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+/* LocalLoop bold marketplace identity */
+:root { --bg:#F4F5F7; --text:#17243A; --muted:#536176; --brand:#17243A; --brand-soft:#E1EAF4; --accent:#F36B35; --jade:#245D91; --line:#DCE1E8; }
+.brand span { color:#B94117; }
+.app-nav .nav-post,.app-nav .nav-post[aria-current="page"] { background:var(--accent); color:var(--brand); }
+.home-banner { background:var(--brand); color:white; border-radius:24px; padding:clamp(24px,5vw,48px); }
+.home-banner p { color:#DCE3ED; }
+.home-banner h1 { margin:0 0 12px; }
+.home-banner .btn { background:var(--accent); color:var(--brand); }
+.home-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.home-tile { display:flex; flex-direction:column; gap:8px; padding:22px; border-radius:20px; background:#C5E6F4; color:var(--brand); }
+.home-tile:first-child { background:var(--accent); }
+.home-tile strong { font-size:1.25rem; }
+.home-tile span { line-height:1.45; }
+.home-tile .tile-icon { font-size:2rem; }
+.home-categories { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.home-category { padding:16px 8px; border-radius:16px; text-align:center; font-weight:700; background:#DDE8B5; }
+.home-category:nth-child(2){background:#F8DFC0;}
+.home-category:nth-child(3){background:#D9DEF9;}
+.home-category:nth-child(4){background:#CBE8D9;}
+@media(max-width:480px){.home-tile{padding:16px;}.home-categories{grid-template-columns:repeat(2,minmax(0,1fr));}}
