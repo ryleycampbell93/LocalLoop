@@ -22,179 +22,83 @@ type Listing = {
 
 const demoListings: Listing[] = [
   {
-    id: "kids-clothes-bombala",
-    type: "offer",
-    title: "Kids clothes bundle",
-    person: "Jess",
-    town: "Bombala",
-    distance: 2,
-    category: "Family & Kids",
-    offers:
-      "A bundle of good kids clothes that have been grown out of and are ready for another family.",
-    wants:
-      "Other kids clothes, toys, books, school gear, or something useful for the family. Open to other offers.",
-    demo: true,
+    "id": "firewood-cooma",
+    "type": "offer",
+    "title": "Seasoned firewood – ute load",
+    "person": "Example member",
+    "town": "Cooma",
+    "distance": 0,
+    "category": "Home & Garden",
+    "offers": "A ute load of split seasoned hardwood, pickup by arrangement.",
+    "wants": "Mower service or help repairing a garden gate.",
+    "demo": true,
+    "photos": [
+      "/firewood-delivery.png.jpg"
+    ]
   },
   {
-    id: "dog-minding-cooma",
-    type: "need",
-    title: "Dog minding this weekend",
-    person: "Sarah",
-    town: "Cooma",
-    distance: 5,
-    category: "Pets",
-    offers:
-      "Can return the favour with dog sitting, baking, cleaning help, garden help, or another useful swap.",
-    wants:
-      "Someone reliable to look after my dog for a few hours this weekend.",
-    demo: true,
+    "id": "eggs-bombala",
+    "type": "offer",
+    "title": "Fresh backyard eggs",
+    "person": "Example member",
+    "town": "Bombala",
+    "distance": 0,
+    "category": "Food & Produce",
+    "offers": "Two dozen fresh eggs from backyard hens.",
+    "wants": "Seasonal vegetables or homemade jam.",
+    "demo": true
   },
   {
-    id: "birthday-cake-bombala",
-    type: "offer",
-    title: "Birthday cake baking",
-    person: "Megan",
-    town: "Bombala",
-    distance: 3,
-    category: "Food & Produce",
-    offers:
-      "Can make a simple birthday cake or cupcakes for a local family.",
-    wants:
-      "Garden help, kids items, family photos, fresh produce, or another useful offer.",
-    demo: true,
+    "id": "fencing-bombala",
+    "type": "need",
+    "title": "Help repair a paddock fence",
+    "person": "Example member",
+    "town": "Bombala",
+    "distance": 0,
+    "category": "Trades & Farm",
+    "offers": "Can swap two hours of farm cleanup or a load of firewood.",
+    "wants": "Two hours of help repairing an existing fence.",
+    "demo": true
   },
   {
-    id: "hair-event-jindabyne",
-    type: "offer",
-    title: "Hair styling for an event",
-    person: "Sophie",
-    town: "Jindabyne",
-    distance: 60,
-    category: "Beauty & Personal",
-    offers:
-      "Can help with basic hair styling for a party, wedding, dinner or other event.",
-    wants:
-      "Babysitting, photography, cleaning help, produce, dog minding, or another swap.",
-    demo: true,
+    "id": "fishing-eden",
+    "type": "offer",
+    "title": "Spare fishing tackle bundle",
+    "person": "Example member",
+    "town": "Eden",
+    "distance": 0,
+    "category": "Sport & Outdoors",
+    "offers": "A selection of spare soft plastics, jigheads and lures.",
+    "wants": "Camping gear or a spare tackle box.",
+    "demo": true
   },
   {
-    id: "baby-gear-merimbula",
-    type: "offer",
-    title: "Baby gear bundle",
-    person: "Kate",
-    town: "Merimbula",
-    distance: 108,
-    category: "Family & Kids",
-    offers:
-      "High chair, baby bath and a few baby items that are no longer being used.",
-    wants:
-      "Toddler toys, kids clothes, books, household items, or another useful offer.",
-    demo: true,
+    "id": "mower-delegate",
+    "type": "offer",
+    "title": "Lawn mower service",
+    "person": "Example member",
+    "town": "Delegate",
+    "distance": 0,
+    "category": "Mechanical",
+    "offers": "Basic mower servicing; parts supplied by owner.",
+    "wants": "Fresh produce or garden help.",
+    "demo": true
   },
   {
-    id: "school-pickup-cooma",
-    type: "offer",
-    title: "Occasional school pickup help",
-    person: "Emily",
-    town: "Cooma",
-    distance: 4,
-    category: "Family & Kids",
-    offers:
-      "Can occasionally help with a school pickup when already doing the same run.",
-    wants:
-      "Dog sitting, baking, garden help, babysitting help, or another local favour.",
-    demo: true,
-  },
-  {
-    id: "click-and-collect-coast",
-    type: "offer",
-    title: "Click & Collect pickup",
-    person: "Dan",
-    town: "Cooma",
-    distance: 110,
-    category: "Pickups & Errands",
-    offers:
-      "Heading from the coast toward Cooma and can collect a prepaid Click & Collect order.",
-    wants:
-      "Fresh eggs, mechanical help, trailer use, household items, or another useful favour.",
-    from: "Merimbula",
-    to: "Cooma",
-    photos: ["/0051362F-9E69-4362-AF78-586CC1593CF6.png"],
-    demo: true,
-  },
-  {
-    id: "firewood-cooma",
-    type: "offer",
-    title: "Firewood delivery around Cooma",
-    person: "Steve",
-    town: "Cooma",
-    distance: 6,
-    category: "Home & Garden",
-    offers:
-      "Can deliver a ute load of firewood around Cooma and nearby areas.",
-    wants:
-      "Small carpentry work, welding help, mower servicing, produce, or another useful offer.",
-    photos: ["/firewood-delivery.png.jpg"],
-    demo: true,
-  },
-  {
-    id: "fencing-bombala",
-    type: "need",
-    title: "Need a hand with fencing",
-    person: "Tom",
-    town: "Bombala",
-    distance: 84,
-    category: "Trades & Farm",
-    offers:
-      "Can trade livestock-yard cleanup, firewood, general farm help, transport help, or another useful favour.",
-    wants:
-      "Someone experienced to help repair and tension a section of fencing.",
-    demo: true,
-  },
-  {
-    id: "trailer-transport-jindabyne",
-    type: "offer",
-    title: "Trailer transport help",
-    person: "Sarah",
-    town: "Jindabyne",
-    distance: 61,
-    category: "Transport",
-    offers:
-      "Can help move a mower, furniture or other suitable items with a trailer.",
-    wants:
-      "Garden cleanup, painting help, computer assistance, household items, or another offer.",
-    from: "Jindabyne",
-    to: "Cooma",
-    demo: true,
-  },
-  {
-    id: "household-swap-cooma",
-    type: "offer",
-    title: "Homewares and decor swap",
-    person: "Laura",
-    town: "Cooma",
-    distance: 7,
-    category: "Home & Garden",
-    offers:
-      "A few homewares, cushions, decor items and kitchen bits that are no longer needed.",
-    wants:
-      "Plants, storage baskets, kids items, books, pet help, or another useful swap.",
-    demo: true,
-  },
-  {
-    id: "garden-help-bombala",
-    type: "need",
-    title: "Need help tidying the garden",
-    person: "Amy",
-    town: "Bombala",
-    distance: 5,
-    category: "Home & Garden",
-    offers:
-      "Can swap baking, cleaning help, kids clothes, dog minding, or another favour.",
-    wants:
-      "A hand for an hour or two trimming, weeding and getting the yard back under control.",
-    demo: true,
-  },
+    "id": "click-and-collect-coast",
+    "type": "offer",
+    "title": "Coast to Cooma pickup",
+    "person": "Example member",
+    "town": "Cooma",
+    "distance": 0,
+    "category": "Pickups & Errands",
+    "offers": "Room for a small prepaid order on a planned trip from Merimbula.",
+    "wants": "Fresh eggs or a useful local favour.",
+    "demo": true,
+    "photos": [
+      "/0051362F-9E69-4362-AF78-586CC1593CF6.png"
+    ]
+  }
 ];
 
 export default function BrowsePage() {
@@ -259,7 +163,7 @@ export default function BrowsePage() {
       const matchesTown =
         town === "All towns" || listing.town === town;
       const matchesDistance =
-        listing.distance <= Number(distance);
+        listing.demo || listing.distance <= Number(distance);
       const matchesCategory =
         category === "All categories" ||
         listing.category === category;
@@ -276,7 +180,7 @@ export default function BrowsePage() {
   return (
     <main
       style={{
-        background: "#f7f6f1",
+        background: "#F4F5F7",
         minHeight: "100vh",
         paddingBottom: "4rem",
       }}
@@ -291,7 +195,7 @@ export default function BrowsePage() {
         <section style={{ marginBottom: 22 }}>
           <p
             style={{
-              color: "#315c44",
+              color: "#17243A",
               fontWeight: 900,
               letterSpacing: "0.08em",
               fontSize: 13,
@@ -309,7 +213,7 @@ export default function BrowsePage() {
               letterSpacing: "-0.04em",
             }}
           >
-            Find something useful nearby
+            Explore local swaps
           </h1>
 
           <p
@@ -468,7 +372,7 @@ export default function BrowsePage() {
                     position: "relative",
                     width: "100%",
                     aspectRatio: "4 / 3",
-                    background: "#ebeae5",
+                    background: "#DDE8B5",
                     overflow: "hidden",
                   }}
                 >
@@ -494,7 +398,7 @@ export default function BrowsePage() {
                         fontSize: 54,
                       }}
                     >
-                      🔄
+                      {({ 'Food & Produce':'🥚', 'Mechanical':'🔧', 'Trades & Farm':'🛠️', 'Sport & Outdoors':'🎣', 'Home & Garden':'🪵', 'Pickups & Errands':'🛻' } as Record<string,string>)[listing.category] || '⇄'}
                     </div>
                   )}
 
@@ -512,7 +416,7 @@ export default function BrowsePage() {
                         fontWeight: 900,
                       }}
                     >
-                      DEMO
+                      DEMO LISTING
                     </span>
                   )}
 
@@ -522,14 +426,14 @@ export default function BrowsePage() {
                       bottom: 12,
                       right: 12,
                       background: "rgba(255,255,255,0.94)",
-                      color: "#315c44",
+                      color: "#17243A",
                       borderRadius: 999,
                       padding: "7px 10px",
                       fontSize: 12,
                       fontWeight: 800,
                     }}
                   >
-                    {listing.distance} km
+                    {listing.demo ? 'Example' : 'Distance unverified'}
                   </span>
                 </div>
 
@@ -545,8 +449,8 @@ export default function BrowsePage() {
                   >
                     <span
                       style={{
-                        background: "#edf3ef",
-                        color: "#315c44",
+                        background: "#C5E6F4",
+                        color: "#17243A",
                         borderRadius: 999,
                         padding: "6px 9px",
                         fontSize: 12,
@@ -599,7 +503,7 @@ export default function BrowsePage() {
                         marginBottom: 12,
                         fontSize: 14,
                         fontWeight: 700,
-                        color: "#315c44",
+                        color: "#17243A",
                       }}
                     >
                       🛻{" "}
@@ -632,7 +536,7 @@ export default function BrowsePage() {
                     <p
                       style={{
                         margin: 0,
-                        color: "#315c44",
+                        color: "#17243A",
                         fontWeight: 700,
                         lineHeight: 1.4,
                         fontSize: 14,
@@ -652,9 +556,9 @@ export default function BrowsePage() {
                       fontSize: 13,
                     }}
                   >
-                    <span>Listed by {listing.person}</span>
+                    <span>{listing.demo ? "Example listing" : `Listed by ${listing.person}`}</span>
 
-                    <strong style={{ color: "#315c44" }}>
+                    <strong style={{ color: "#17243A" }}>
                       View →
                     </strong>
                   </div>
