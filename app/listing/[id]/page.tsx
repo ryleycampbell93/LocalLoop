@@ -23,113 +23,83 @@ type Listing = {
 
 const demoListings: Listing[] = [
   {
-    id: "mitre10-pambula-pickup",
-    type: "offer",
-    title: "Mitre 10 Pambula pickup",
-    person: "Chris",
-    town: "Cooma",
-    distance: 104,
-    category: "Pickups & Errands",
-    offers:
-      "Can collect a prepaid hardware order from Pambula and bring it toward Cooma.",
-    wants:
-      "Firewood, fresh produce, or another useful local favour.",
-    from: "Pambula",
-    to: "Cooma",
-    demo: true,
+    "id": "firewood-cooma",
+    "type": "offer",
+    "title": "Seasoned firewood – ute load",
+    "person": "Example member",
+    "town": "Cooma",
+    "distance": 0,
+    "category": "Home & Garden",
+    "offers": "A ute load of split seasoned hardwood, pickup by arrangement.",
+    "wants": "Mower service or help repairing a garden gate.",
+    "demo": true,
+    "photos": [
+      "/firewood-delivery.png.jpg"
+    ]
   },
   {
-    id: "merimbula-pharmacy-pickup",
-    type: "offer",
-    title: "Merimbula pharmacy pickup",
-    person: "Emma",
-    town: "Cooma",
-    distance: 108,
-    category: "Pickups & Errands",
-    offers:
-      "Can collect eligible prepaid pharmacy items when already travelling inland.",
-    wants:
-      "Garden help, dog minding, or help moving a few items.",
-    from: "Merimbula",
-    to: "Cooma",
-    demo: true,
+    "id": "eggs-bombala",
+    "type": "offer",
+    "title": "Fresh backyard eggs",
+    "person": "Example member",
+    "town": "Bombala",
+    "distance": 0,
+    "category": "Food & Produce",
+    "offers": "Two dozen fresh eggs from backyard hens.",
+    "wants": "Seasonal vegetables or homemade jam.",
+    "demo": true
   },
   {
-    id: "click-and-collect-coast",
-    type: "offer",
-    title: "Click & Collect pickup",
-    person: "Dan",
-    town: "Cooma",
-    distance: 110,
-    category: "Pickups & Errands",
-    offers:
-      "Heading from the coast toward Cooma and can collect a prepaid Click & Collect order.",
-    wants:
-      "Fresh eggs, mechanical help, trailer use, or another useful favour.",
-    from: "Merimbula",
-    to: "Cooma",
-    photos: ["/0051362F-9E69-4362-AF78-586CC1593CF6.png"],
-    demo: true,
+    "id": "fencing-bombala",
+    "type": "need",
+    "title": "Help repair a paddock fence",
+    "person": "Example member",
+    "town": "Bombala",
+    "distance": 0,
+    "category": "Trades & Farm",
+    "offers": "Can swap two hours of farm cleanup or a load of firewood.",
+    "wants": "Two hours of help repairing an existing fence.",
+    "demo": true
   },
   {
-    id: "firewood-cooma",
-    type: "offer",
-    title: "Firewood delivery around Cooma",
-    person: "Steve",
-    town: "Cooma",
-    distance: 6,
-    category: "Home & Garden",
-    offers:
-      "Can deliver a ute load of firewood around Cooma and nearby areas.",
-    wants:
-      "Small carpentry work, welding help, or mower servicing.",
-    photos: ["/firewood-delivery.png.jpg"],
-    demo: true,
+    "id": "fishing-eden",
+    "type": "offer",
+    "title": "Spare fishing tackle bundle",
+    "person": "Example member",
+    "town": "Eden",
+    "distance": 0,
+    "category": "Sport & Outdoors",
+    "offers": "A selection of spare soft plastics, jigheads and lures.",
+    "wants": "Camping gear or a spare tackle box.",
+    "demo": true
   },
   {
-    id: "trailer-transport-jindabyne",
-    type: "offer",
-    title: "Trailer transport help",
-    person: "Sarah",
-    town: "Jindabyne",
-    distance: 61,
-    category: "Transport",
-    offers:
-      "Can help move a mower, furniture or other suitable items with a trailer.",
-    wants:
-      "Garden cleanup, painting help, or computer assistance.",
-    from: "Jindabyne",
-    to: "Cooma",
-    demo: true,
+    "id": "mower-delegate",
+    "type": "offer",
+    "title": "Lawn mower service",
+    "person": "Example member",
+    "town": "Delegate",
+    "distance": 0,
+    "category": "Mechanical",
+    "offers": "Basic mower servicing; parts supplied by owner.",
+    "wants": "Fresh produce or garden help.",
+    "demo": true
   },
   {
-    id: "fencing-bombala",
-    type: "need",
-    title: "Need a hand with fencing",
-    person: "Tom",
-    town: "Bombala",
-    distance: 84,
-    category: "Trades & Farm",
-    offers:
-      "Can trade livestock-yard cleanup, firewood or general farm help.",
-    wants:
-      "Someone experienced to help repair and tension a section of fencing.",
-    demo: true,
-  },
-  {
-    id: "mechanical-cooma",
-    type: "offer",
-    title: "Small engine & mechanical help",
-    person: "Riley",
-    town: "Cooma",
-    distance: 4,
-    category: "Mechanical",
-    offers:
-      "Can help with basic mower, small engine and mechanical jobs.",
-    wants:
-      "Carpentry, transport help, fresh produce, or another useful local trade.",
-    demo: true,
-  },
+    "id": "click-and-collect-coast",
+    "type": "offer",
+    "title": "Coast to Cooma pickup",
+    "person": "Example member",
+    "town": "Cooma",
+    "distance": 0,
+    "category": "Pickups & Errands",
+    "offers": "Room for a small prepaid order on a planned trip from Merimbula.",
+    "wants": "Fresh eggs or a useful local favour.",
+    "demo": true,
+    "photos": [
+      "/0051362F-9E69-4362-AF78-586CC1593CF6.png"
+    ]
+  }
 ];
 
 export default function ListingPage() {
@@ -205,7 +175,7 @@ export default function ListingPage() {
             href="/browse"
             style={{
               display: "inline-block",
-              background: "#214d3d",
+              background: "#17243A",
               color: "#fff",
               padding: "1rem 1.4rem",
               borderRadius: 14,
@@ -246,7 +216,7 @@ export default function ListingPage() {
   return (
     <main
       style={{
-        background: "#f7f6f1",
+        background: "#F4F5F7",
         minHeight: "100vh",
         paddingBottom: "5rem",
       }}
@@ -322,7 +292,7 @@ export default function ListingPage() {
                       borderRadius: 10,
                       border:
                         index === photoIndex
-                          ? "2px solid #214d3d"
+                          ? "2px solid #17243A"
                           : "1px solid #ddd",
                       background: "#eee",
                     }}
@@ -345,18 +315,18 @@ export default function ListingPage() {
           <div
             style={{
               aspectRatio: "4 / 3",
-              background: "#ecebe6",
+              background: "#DDE8B5",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: 64,
             }}
           >
-            🔄
+            {({ 'Food & Produce':'🥚', 'Mechanical':'🔧', 'Trades & Farm':'🛠️', 'Sport & Outdoors':'🎣', 'Home & Garden':'🪵', 'Pickups & Errands':'🛻' } as Record<string,string>)[listing.category] || '⇄'}
           </div>
         )}
 
-        <div style={{ padding: "20px" }}>
+        <div style={{ padding: "20px" }}>{listing.demo && <p style={{background:"#F8DFC0",padding:12,borderRadius:12}}>Demo listing — fictional example, not a real offer.</p>}
           <div
             style={{
               display: "flex",
@@ -368,8 +338,8 @@ export default function ListingPage() {
           >
             <span
               style={{
-                background: "#edf3ef",
-                color: "#315c44",
+                background: "#C5E6F4",
+                color: "#17243A",
                 borderRadius: 999,
                 padding: "7px 11px",
                 fontSize: 13,
@@ -517,14 +487,14 @@ export default function ListingPage() {
               {listing.person}
             </div>
 
-            <Link
+            {!listing.demo && <><Link
               href={offerHref}
               style={{
                 display: "block",
                 width: "100%",
                 boxSizing: "border-box",
                 textAlign: "center",
-                background: "#214d3d",
+                background: "#17243A",
                 color: "#fff",
                 textDecoration: "none",
                 borderRadius: 14,
@@ -545,7 +515,7 @@ export default function ListingPage() {
                 boxSizing: "border-box",
                 textAlign: "center",
                 background: "#f1eee6",
-                color: "#214d3d",
+                color: "#17243A",
                 textDecoration: "none",
                 borderRadius: 14,
                 padding: "16px",
@@ -566,7 +536,7 @@ export default function ListingPage() {
               }}
             >
               Discuss the details privately and agree on what works for both of you.
-            </p>
+            </p></>}
           </div>
         </div>
       </div>
