@@ -104,6 +104,8 @@ const demoListings: Listing[] = [
 export default function BrowsePage() {
   const [savedListings, setSavedListings] = useState<Listing[]>([]);
   const [search, setSearch] = useState("");
+  const [kind, setKind] = useState("all");
+  const [showDemo, setShowDemo] = useState(true);
   const [town, setTown] = useState("All towns");
   const [distance, setDistance] = useState("150");
   const [category, setCategory] = useState("All categories");
@@ -123,8 +125,8 @@ export default function BrowsePage() {
   }, []);
 
   const listings = useMemo(
-    () => [...savedListings, ...demoListings],
-    [savedListings]
+    () => [...savedListings, ...(showDemo ? demoListings : [])],
+    [savedListings, showDemo]
   );
 
   const towns = useMemo(
@@ -169,13 +171,14 @@ export default function BrowsePage() {
         listing.category === category;
 
       return (
+        (kind === "all" || listing.type === kind) &&
         matchesSearch &&
         matchesTown &&
         matchesDistance &&
         matchesCategory
       );
     });
-  }, [listings, search, town, distance, category]);
+  }, [listings, search, town, distance, category, kind]);
 
   return (
     <main
@@ -309,6 +312,17 @@ export default function BrowsePage() {
           </select>
         </section>
 
+        <section className="card" style={{ marginBottom: 16 }}>
+          <label className="label">Listing type
+            <select className="select" value={kind} onChange={e => setKind(e.target.value)}>
+              <option value="all">All listings</option>
+              <option value="offer">Offers</option>
+              <option value="need">Requests</option>
+            </select>
+          </label>
+          <label><input type="checkbox" checked={showDemo} onChange={e => setShowDemo(e.target.checked)} /> Show example listings</label>
+          <p>Preview only: your saved listings are visible on this device. Distances are examples or estimates, not calculated from your location.</p>
+        </section>
         <div
           style={{
             display: "flex",
