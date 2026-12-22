@@ -4,133 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
-type Listing = {
-  id: string;
-  type?: "need" | "offer";
-  title: string;
-  person: string;
-  town: string;
-  distance: number;
-  category: string;
-  offers: string;
-  wants: string;
-  route?: string;
-  from?: string;
-  to?: string;
-  photos?: string[];
-  demo?: boolean;
-};
-
-const demoListings: Listing[] = [
-  {
-    id: "mitre10-pambula-pickup",
-    type: "offer",
-    title: "Mitre 10 Pambula pickup",
-    person: "Chris",
-    town: "Cooma",
-    distance: 104,
-    category: "Pickups & Errands",
-    offers:
-      "Can collect a prepaid hardware order from Pambula and bring it toward Cooma.",
-    wants:
-      "Firewood, fresh produce, or another useful local favour.",
-    from: "Pambula",
-    to: "Cooma",
-    demo: true,
-  },
-  {
-    id: "merimbula-pharmacy-pickup",
-    type: "offer",
-    title: "Merimbula pharmacy pickup",
-    person: "Emma",
-    town: "Cooma",
-    distance: 108,
-    category: "Pickups & Errands",
-    offers:
-      "Can collect eligible prepaid pharmacy items when already travelling inland.",
-    wants:
-      "Garden help, dog minding, or help moving a few items.",
-    from: "Merimbula",
-    to: "Cooma",
-    demo: true,
-  },
-  {
-    id: "click-and-collect-coast",
-    type: "offer",
-    title: "Click & Collect pickup",
-    person: "Dan",
-    town: "Cooma",
-    distance: 110,
-    category: "Pickups & Errands",
-    offers:
-      "Heading from the coast toward Cooma and can collect a prepaid Click & Collect order.",
-    wants:
-      "Fresh eggs, mechanical help, trailer use, or another useful favour.",
-    from: "Merimbula",
-    to: "Cooma",
-    photos: ["/0051362F-9E69-4362-AF78-586CC1593CF6.png"],
-    demo: true,
-  },
-  {
-    id: "firewood-cooma",
-    type: "offer",
-    title: "Firewood delivery around Cooma",
-    person: "Steve",
-    town: "Cooma",
-    distance: 6,
-    category: "Home & Garden",
-    offers:
-      "Can deliver a ute load of firewood around Cooma and nearby areas.",
-    wants:
-      "Small carpentry work, welding help, or mower servicing.",
-    photos: ["/firewood-delivery.png.jpg"],
-    demo: true,
-  },
-  {
-    id: "trailer-transport-jindabyne",
-    type: "offer",
-    title: "Trailer transport help",
-    person: "Sarah",
-    town: "Jindabyne",
-    distance: 61,
-    category: "Transport",
-    offers:
-      "Can help move a mower, furniture or other suitable items with a trailer.",
-    wants:
-      "Garden cleanup, painting help, or computer assistance.",
-    from: "Jindabyne",
-    to: "Cooma",
-    demo: true,
-  },
-  {
-    id: "fencing-bombala",
-    type: "need",
-    title: "Need a hand with fencing",
-    person: "Tom",
-    town: "Bombala",
-    distance: 84,
-    category: "Trades & Farm",
-    offers:
-      "Can trade livestock-yard cleanup, firewood or general farm help.",
-    wants:
-      "Someone experienced to help repair and tension a section of fencing.",
-    demo: true,
-  },
-  {
-    id: "mechanical-cooma",
-    type: "offer",
-    title: "Small engine & mechanical help",
-    person: "Riley",
-    town: "Cooma",
-    distance: 4,
-    category: "Mechanical",
-    offers:
-      "Can help with basic mower, small engine and mechanical jobs.",
-    wants:
-      "Carpentry, transport help, fresh produce, or another useful local trade.",
-    demo: true,
-  },
-];
+import { demoListings, type Listing } from "@/lib/demo-listings";
 
 export default function ListingPage() {
   const params = useParams();
@@ -356,7 +230,7 @@ export default function ListingPage() {
           </div>
         )}
 
-        <div style={{ padding: "20px" }}>
+        <div style={{ padding: "20px" }}>{listing.demo && <p role="note">Example listing — fictional, not a real offer.</p>}
           <div
             style={{
               display: "flex",
@@ -517,7 +391,7 @@ export default function ListingPage() {
               {listing.person}
             </div>
 
-            <Link
+            {!listing.demo && <><Link
               href={offerHref}
               style={{
                 display: "block",
@@ -566,7 +440,7 @@ export default function ListingPage() {
               }}
             >
               Discuss the details privately and agree on what works for both of you.
-            </p>
+            </p></>}
           </div>
         </div>
       </div>
