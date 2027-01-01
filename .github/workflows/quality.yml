@@ -2,7 +2,7 @@ name: LocalLoop quality checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, development/launch-foundation]
 permissions:
   contents: read
 jobs:
